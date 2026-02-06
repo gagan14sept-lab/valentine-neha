@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Neha 💖 Valentine</title>
+
+  <style>
+    /* PASTE YOUR CSS HERE */
+  </style>
+</head>
+
+<body>
+
+  <!-- PASTE YOUR HTML HERE -->
+
+  <script>
+    // PASTE YOUR JAVASCRIPT HERE
+  </script>
+
+</body>
+</html>* 
+{  box-sizing: border-box;}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  width: 90%;
+  max-width: 360px;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  z-index: 2;
+}
+
+h1 {
+  color: #ff4d6d;
+  font-size: 22px;
+}
+
+.btns {
+  position: relative;
+  height: 120px;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 22px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+#yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background: #ccc;
+  position: absolute;
+  left: 140px;
+  top: 50px;
+  transition: 0.2s;
+}
+
+#tease {
+  margin-top: 15px;
+  color: #555;
+  font-size: 14px;
+}
+
+/* Hearts */
+.hearts span {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+<audio id="music" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="card">
+  <h1 id="question">Neha, will you be my Valentine? 💖</h1>
+
+  <div class="btns">
+    <button id="yes">YES ❤️</button>
+    <button id="no">NO 😐</button>
+  </div>
+
+  <p id="tease">Go on… try pressing NO 😌</p>
+  <p id="shot">📸 Screenshot this & send me</p>
+</div>
+
+<div class="hearts"></div>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const tease = document.getElementById("tease");
+const music = document.getElementById("music");
+
+let count = 0;
+
+const messages = [
+  "Nehaaa 😭 don’t do this",
+  "NO button bhi mana kar raha 😂",
+  "This is getting illegal 😏",
+  "Just say YES already 💖",
+  "Screenshot le li? 😌📸",
+  "Okay last try… NOPE 😈"
+];
+
+function moveNo() {
+  count++;
+
+  const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+  const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+
+  // shrink NO button slowly
+  noBtn.style.transform = `scale(${Math.max(0.55, 1 - count * 0.08)})`;
+
+  tease.innerText = messages[count % messages.length];
+}
+
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("mouseover", moveNo);
+
+yesBtn.onclick = () => {
+  music.play();
+  document.body.innerHTML = `
+    <div style="
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+      text-align:center;
+      padding:20px;
+      font-family:Arial;
+    ">
+      <h1 style="color:white;font-size:32px;">
+        Neha 💖<br>
+        Told you 😏<br>
+        Happy Valentine’s 💌
+      </h1>
+    </div>
+  `;
+};
